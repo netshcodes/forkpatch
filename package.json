@@ -1,6 +1,6 @@
 {
   "name": "forkpatch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A simple tool to patch forks of GitHub repositories.",
   "main": "index.js",
   "scripts": {

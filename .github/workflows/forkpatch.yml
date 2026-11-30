@@ -1,0 +1,35 @@
+name: ForkPatch Weekly Check
+
+on:
+  schedule:
+    # Runs every Monday at 09:00 UTC
+    - cron: "0 9 * * 1"
+  workflow_dispatch: # Lets you trigger a run manually from the Actions tab
+
+jobs:
+  check-patches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ForkPatch pipeline
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_APP_ID: ${{ secrets.FORKPATCH_APP_ID }}
+          GITHUB_INSTALLATION_ID: ${{ secrets.FORKPATCH_INSTALLATION_ID }}
+          GITHUB_PRIVATE_KEY: ${{ secrets.FORKPATCH_PRIVATE_KEY }}
+          UPSTREAM_OWNER: netshcodes
+          UPSTREAM_REPO: forkpatch-upstream-demo
+          BASE_BRANCH: main
+          HEAD_BRANCH: fork-main
+        run: npx tsx src/run-pipeline.ts
